@@ -1,1 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect width="124" height="124" x="2" y="2" fill="#363d52" stroke="#212532" stroke-width="4" rx="14"/><g fill="#fff" transform="translate(12.322 12.322)scale(.101)"><path d="M105 673v33q407 354 814 0v-33z"/><path fill="#478cbf" d="m105 673 152 14q12 1 15 14l4 67 132 10 8-61q2-11 15-15h162q13 4 15 15l8 61 132-10 4-67q3-13 15-14l152-14V427q30-39 56-81-35-59-83-108-43 20-82 47-40-37-88-64 7-51 8-102-59-28-123-42-26 43-46 89-49-7-98 0-20-46-46-89-64 14-123 42 1 51 8 102-48 27-88 64-39-27-82-47-48 49-83 108 26 42 56 81zm0 33v39c0 276 813 276 814 0v-39l-134 12-5 69q-2 10-14 13l-162 11q-12 0-16-11l-10-65H446l-10 65q-4 11-16 11l-162-11q-12-3-14-13l-5-69z"/><path d="M483 600c0 34 58 34 58 0v-86c0-34-58-34-58 0z"/><circle cx="725" cy="526" r="90"/><circle cx="299" cy="526" r="90"/></g><g fill="#414042" transform="translate(12.322 12.322)scale(.101)"><circle cx="307" cy="532" r="60"/><circle cx="717" cy="532" r="60"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#173848"/>
+      <stop offset="100%" stop-color="#09131c"/>
+    </radialGradient>
+    <linearGradient id="cup" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e5884a"/>
+      <stop offset="100%" stop-color="#9e431e"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffe072"/>
+      <stop offset="100%" stop-color="#e39d24"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)" stroke="url(#gold)" stroke-width="5"/>
+  <!-- Warm moon glow behind steam -->
+  <circle cx="94" cy="30" r="10" fill="#ffe799" opacity="0.9"/>
+  <circle cx="34" cy="28" r="2.2" fill="#ffffff" opacity="0.85"/>
+  <circle cx="25" cy="48" r="1.8" fill="#ffe072" opacity="0.75"/>
+  <circle cx="104" cy="54" r="1.8" fill="#ffffff" opacity="0.75"/>
+  <!-- Rising tea steam -->
+  <path d="M52 54 C46 44, 58 38, 52 28" fill="none" stroke="#fff3d1" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+  <path d="M64 52 C58 40, 72 34, 65 22" fill="none" stroke="#ffe072" stroke-width="4.5" stroke-linecap="round" opacity="0.95"/>
+  <path d="M76 54 C70 44, 82 38, 76 28" fill="none" stroke="#fff3d1" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+  <!-- Terracotta clay bhar tea cup -->
+  <path d="M36 62 L44 102 C45 107, 83 107, 84 102 L92 62 Z" fill="url(#cup)" stroke="#ffd670" stroke-width="3"/>
+  <ellipse cx="64" cy="62" rx="28" ry="8" fill="#b86b35" stroke="#ffd670" stroke-width="2.5"/>
+  <ellipse cx="64" cy="62" rx="21" ry="4.5" fill="#7a431d"/>
+  <!-- Decorative golden rim band -->
+  <path d="M40 78 Q64 85 88 78" fill="none" stroke="#ffd670" stroke-width="3" opacity="0.85"/>
+</svg>

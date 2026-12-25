@@ -647,7 +647,7 @@ func _build_ui_tree() -> void:
 	var title_v := VBoxContainer.new()
 	title_v.alignment = BoxContainer.ALIGNMENT_CENTER
 	_intro_title_panel.add_child(title_v)
-	_intro_logo = _lbl("টং অ্যান্ড টার্ফ", 26, COL_GOLD)
+	_intro_logo = _lbl("বল্টু মামার গলি", 26, COL_GOLD)
 	_intro_logo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title_v.add_child(_intro_logo)
 	_intro_sub = _lbl("পাড়ার আড্ডা • চা • দেশি পোশাক • ক্যারম ও লুডু", 13, COL_CREAM)
@@ -802,7 +802,7 @@ func _rebuild_character_select_deck() -> void:
 	var cur_outfit: String = "para_lungi_tee" if cur_gender == "male" else "jamdani_sharee"
 
 	if is_instance_valid(_intro_logo):
-		_intro_logo.text = "টং অ্যান্ড টার্ফ"
+		_intro_logo.text = "বল্টু মামার গলি"
 	if is_instance_valid(_intro_sub):
 		_intro_sub.text = "পাড়ার আড্ডা • চা • ক্যারম • লুডু • সাপ-লুডু • দাবা • মাছ ধরা"
 
@@ -880,7 +880,7 @@ func _rebuild_shop_deck(is_mudir: bool) -> void:
 		_deck_title.text = "মায়ের দোয়া মুদির দোকান • পণ্য ও আতশবাজি"
 		_deck_sub.text = "পছন্দের নাস্তা, জুস বা ছাদের আতশবাজি কিনুন  •  ব্যালেন্স: ৳%d" % balance
 	else:
-		_deck_title.text = "মামার টং • গরম চা ও সিঙ্গারা"
+		_deck_title.text = "বল্টু মামার টং • গরম চা ও সিঙ্গারা"
 		_deck_sub.text = "ট্যাপ করে অর্ডার দিন  •  ব্যালেন্স: ৳%d" % balance
 
 	_deck_close_btn.visible = true
@@ -1244,7 +1244,7 @@ func _apply_tour_step() -> void:
 		{
 			"cam_pos": Vector3(-1.2, 2.7, 5.8),
 			"look": Vector3(-1.4, 1.3, 0.0),
-			"title_bn": "ধাপ ১/৪: হাঁটা, ক্যামেরা ঘোরানো ও মামার চায়ের টং",
+			"title_bn": "ধাপ ১/৪: হাঁটা, ক্যামেরা ঘোরানো ও বল্টু মামার চায়ের টং",
 			"body_bn": "হাঁটতে W/A/S/D (বা তীর চিহ্ন) ব্যবহার করুন। চারপাশ দেখতে মাউসের ডান বাটন চেপে ঘোরান অথবা Q / C চাপুন! টং-এ চা, সিঙ্গারা ও আমের জুস অর্ডার দিন, আর 'টং-এ ঢুকুন' চেপে ক্যারম খেলুন!",
 		},
 		{

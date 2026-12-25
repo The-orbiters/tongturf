@@ -1,4 +1,4 @@
-# Tong & Turf — Complete Audio Voice Reference
+# বল্টু মামার গলি (Boltu Mamar Goli) — Complete Audio Voice Reference
 
 All voice clips live in `/Users/safayetjamil/tongturf/audio/`.
 
@@ -79,8 +79,8 @@ Played when walking near neighbors on the street, rooftop, pond, indoor playzone
 
 | File Path | Character(s) & Gender | Exact Bangla Text |
 |---|---|---|
-| `audio/talk_mama_1.wav` | চা-মামা বাবলু (Male) | আরে ভাতিজা, গরম দুধ চা আর মুচমুচে সিঙ্গারা নামলো মাত্র! দেবে নাকি? |
-| `audio/talk_mama_2.wav` | চা-মামা বাবলু / মিষ্টি রিনা খালা | গরমে ঠান্ডা আমের শরবত খেয়ে দেখো, মনটা জুড়িয়ে যাবে! |
+| `audio/talk_mama_1.wav` | বল্টু মামা (Male) | আরে ভাতিজা, গরম দুধ চা আর মুচমুচে সিঙ্গারা নামলো মাত্র! দেবে নাকি? |
+| `audio/talk_mama_2.wav` | বল্টু মামা / মিষ্টি রিনা খালা | গরমে ঠান্ডা আমের শরবত খেয়ে দেখো, মনটা জুড়িয়ে যাবে! |
 | `audio/talk_mudir_1.wav` | মিষ্টি রিনা খালা (Female) | মুদির দোকানে নতুন আমের শরবত, ঝাল চানাচুর আর আতশবাজি এসেছে! দেখে যাও! |
 | `audio/talk_carrom_1.wav` | বাজপাখি রাশেদ / ইমরান (Male) | আরে ভাই, আজকে ক্যারমে আমিই জিতবো! আসো খেলি! |
 | `audio/talk_carrom_2.wav` | বাজপাখি রাশেদ / ইমরান (Male) | টং ঘরের ক্যারম বোর্ড সুন্দর করে সাজানো আছে, চলো দারুণ খেলি! |

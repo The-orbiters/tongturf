@@ -287,7 +287,7 @@ func _end_match() -> void:
 	var gs := get_node_or_null("/root/GameState")
 	if player_won:
 		_result_lbl.text = "অভিনন্দন! আপনি ক্যারমে জিতেছেন!\nস্কোর: %d - %d  (+৳৫০ পুরস্কার!)" % [_player_score, _ai_score]
-		_status_lbl.text = "মামার টং প্লে-জোনের চ্যাম্পিয়ন!"
+		_status_lbl.text = "বল্টু মামার টং প্লে-জোনের চ্যাম্পিয়ন!"
 		if gs and gs.has_method("add_taka"):
 			gs.add_taka(50, "ইমরান ভাইকে ক্যারমে হারিয়েছেন!")
 	else:

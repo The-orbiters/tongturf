@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="bn">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>বল্টু মামার গলি</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: #f9f2dc;
+	background: #09131c;
+	overflow: hidden;
+	touch-action: none;
+	font-family: 'Noto Sans Bengali', 'Kohinoor Bangla', system-ui, -apple-system, sans-serif;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status {
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(circle at center, #142a3a 0%, #09131c 100%);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 1.1rem;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-width: min(88vw, 760px);
+	max-height: 58vh;
+	border-radius: 18px;
+	box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+	object-fit: contain;
+}
+
+#status-caption {
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: #f6c844;
+	text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+	text-align: center;
+}
+
+#status-progress {
+	width: min(360px, 72vw);
+	height: 12px;
+	accent-color: #f6c844;
+	display: none;
+}
+
+#status-notice {
+	display: none;
+	background-color: #5b2832;
+	border-radius: 0.75rem;
+	border: 1px solid #d97642;
+	color: #fff3dd;
+	line-height: 1.45;
+	margin: 0 2rem;
+	padding: 1rem 1.4rem;
+	text-align: center;
+	z-index: 2;
+}
+		</style>
+		$GODOT_HEAD_INCLUDE
+	</head>
+	<body>
+		<canvas id="canvas">
+			আপনার ব্রাউজার এই খেলাটি চালাতে সমর্থন করছে না।
+		</canvas>
+
+		<noscript>
+			খেলাটি খেলতে ব্রাউজারে জাভাস্ক্রিপ্ট চালু করুন।
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" src="$GODOT_SPLASH" alt="বল্টু মামার গলি">
+			<div id="status-caption">বল্টু মামার গলি • লোড হচ্ছে...</div>
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<script src="$GODOT_URL"></script>
+		<script>
+const GODOT_CONFIG = $GODOT_CONFIG;
+const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		text.split('\n').forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		setStatusNotice('দুঃখিত, খেলাটি চালু করতে সমস্যা হয়েছে। অনুগ্রহ করে পেজটি রিলোড করুন।');
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		displayFailureNotice('Missing browser features: ' + missing.join(', '));
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>

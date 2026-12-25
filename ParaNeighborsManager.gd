@@ -8,8 +8,8 @@ extends Node3D
 
 const NEIGHBOR_PROFILES: Array[Dictionary] = [
 	{
-		"name_bn": "চা-মামা বাবলু",
-		"name_en": "Cha-Mama Bablu",
+		"name_bn": "বল্টু মামা",
+		"name_en": "Boltu Mama",
 		"gender": "male",
 		"outfit": "para_lungi_tee",
 		"skin": 1,

@@ -1,4 +1,4 @@
-# Deploy **Tong & Turf** to GitHub Pages
+# Deploy **বল্টু মামার গলি (Boltu Mamar Goli)** to GitHub Pages
 
 The production build is already exported into [`docs/`](docs/) using single-threaded WebAssembly (`variant/thread_support=false`), so it runs directly on GitHub Pages with **zero** custom header setup across Chrome, Safari, Firefox, Edge, Android, and iOS.
 
@@ -25,7 +25,7 @@ Then open `http://localhost:8080` in your browser.
    ```bash
    git init -b main
    git add .
-   git commit -m "Initial Tong & Turf GitHub Pages production build"
+   git commit -m "Deploy Boltu Mamar Goli to GitHub Pages"
    git remote add origin https://github.com/<YOUR_USERNAME>/<YOUR_REPO>.git
    git push -u origin main
    ```

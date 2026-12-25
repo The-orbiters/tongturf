@@ -806,7 +806,7 @@ func _build_glowing_menu_board(parent: Node3D, anchor: Vector3) -> void:
 	header.name = "MenuHeader"
 	if bn_font:
 		header.font = bn_font
-	header.text = "মামার চায়ের টং"
+	header.text = "বল্টু মামার চায়ের টং"
 	header.font_size = 34
 	header.pixel_size = 0.0024
 	header.modulate = Color(0.72, 0.12, 0.08)

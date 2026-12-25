@@ -457,7 +457,7 @@ func _build_rooftop_bridges_and_party(parent: Node3D) -> void:
 		_rooftop_lights.append(p_light)
 
 	# Pure Bangla Rooftop Ad Billboards mounted on steel rooftop frames!
-	_build_rooftop_billboard(party, "WestRoofAd", Vector3(-6.45, ROOF_Y + 2.35, -3.55), Vector3(0.0, 90.0, 0.0), Vector2(3.4, 1.35), Color(0.74, 0.12, 0.24), Color(1.0, 0.82, 0.24), "টং অ্যান্ড টার্ফ উৎসব\nছাদে লাইভ আড্ডা ও লুডু!")
+	_build_rooftop_billboard(party, "WestRoofAd", Vector3(-6.45, ROOF_Y + 2.35, -3.55), Vector3(0.0, 90.0, 0.0), Vector2(3.4, 1.35), Color(0.74, 0.12, 0.24), Color(1.0, 0.82, 0.24), "বল্টু মামার গলি উৎসব\nছাদে লাইভ আড্ডা ও লুডু!")
 	_build_rooftop_billboard(party, "EastRoofAd", Vector3(7.25, ROOF_Y + 2.35, -3.55), Vector3(0.0, -90.0, 0.0), Vector2(3.4, 1.35), Color(0.92, 0.54, 0.08), Color(0.14, 0.62, 0.24), "দেশি আমের জুস\nঠান্ডা ঠান্ডা মিষ্টি স্বাদ")
 	_build_rooftop_billboard(party, "KnowwMeRoofAd", Vector3(-3.8, ROOF_Y + 2.35, 11.45), Vector3(0.0, 180.0, 0.0), Vector2(4.4, 1.40), Color(0.18, 0.10, 0.42), Color(0.40, 0.92, 1.0), "KnowwMe অ্যাপ • knowwme.com\nবন্ধুদের সাথে শান্ত ফোকাস ও কাজের পরিবেশ!")
 	_build_rooftop_billboard(party, "SouthRightRoofAd", Vector3(4.6, ROOF_Y + 2.35, 11.45), Vector3(0.0, 180.0, 0.0), Vector2(4.2, 1.35), Color(0.46, 0.10, 0.42), Color(0.24, 0.90, 0.88), "ছাদ বারবিকিউ ও গানের আসর\nগরম কাবাব ও জমে ওঠা আড্ডা")
@@ -709,7 +709,7 @@ func _build_tea_stall_internal_playzone(parent: Node3D) -> void:
 	var sign_lbl := Label3D.new()
 	if ResourceLoader.exists("res://fonts/KohinoorBangla.ttc"):
 		sign_lbl.font = load("res://fonts/KohinoorBangla.ttc")
-	sign_lbl.text = "মামার টং প্লে-জোন\nক্যারম • চা • আড্ডা"
+	sign_lbl.text = "বল্টু মামার টং প্লে-জোন\nক্যারম • চা • আড্ডা"
 	sign_lbl.position = Vector3(0.0, 2.48, -2.72)
 	sign_lbl.font_size = 34
 	sign_lbl.pixel_size = 0.0042

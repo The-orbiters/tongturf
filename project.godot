@@ -10,9 +10,14 @@ config_version=5
 
 [application]
 
-config/name="Tong & Turf"
+config/name="বল্টু মামার গলি"
 run/main_scene="res://ParaTongWorld.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
+boot_splash/bg_color=Color(0.05, 0.1, 0.14, 1)
+boot_splash/image="res://splash_boltu_mamar_goli.png"
+boot_splash/fullsize=true
+boot_splash/use_filter=true
+boot_splash/show_image=true
 config/icon="res://icon.svg"
 
 [autoload]
