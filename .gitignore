@@ -1,0 +1,5 @@
+# Godot local cache & temp files
+.godot/
+dist/
+*.tmp
+.DS_Store

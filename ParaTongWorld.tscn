@@ -1,0 +1,268 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://ParaWorldGeometry.gd" id="1_arch"]
+[ext_resource type="Script" path="res://ParaDetailsBuilder.gd" id="2_details"]
+[ext_resource type="Script" path="res://ParaPlayer.gd" id="3_player"]
+[ext_resource type="Script" path="res://FollowCamera.gd" id="4_cam"]
+[ext_resource type="Script" path="res://TongInteractionZone.gd" id="5_zone"]
+[ext_resource type="Script" path="res://TongMenuUI.gd" id="6_ui"]
+[ext_resource type="Script" path="res://ParaNeighborsManager.gd" id="7_neighbors"]
+[ext_resource type="Script" path="res://ParaAudioManager.gd" id="8_audio"]
+[ext_resource type="Script" path="res://ParaAnimalsManager.gd" id="9_animals"]
+[ext_resource type="Script" path="res://CarromMiniGame2D.gd" id="10_carrom"]
+[ext_resource type="Script" path="res://LudoMiniGame2D.gd" id="11_ludo"]
+[ext_resource type="Script" path="res://ParaPondAndSports.gd" id="12_pond_sports"]
+[ext_resource type="Script" path="res://ChessMiniGame2D.gd" id="13_chess"]
+[ext_resource type="Script" path="res://Fishing3DController.gd" id="14_fish"]
+[ext_resource type="Script" path="res://BadmintonGameController.gd" id="15_badminton"]
+[ext_resource type="Script" path="res://SnakesLaddersGame.gd" id="16_shapludo"]
+[ext_resource type="Script" path="res://SholoGutiGame.gd" id="17_shologuti"]
+[ext_resource type="Script" path="res://RooftopFireworksController.gd" id="18_fireworks"]
+[ext_resource type="Script" path="res://FishMarketController.gd" id="19_market"]
+
+[node name="ParaTongWorld" type="Node3D"]
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.374607, 0.176898, -0.910152, 0, 0.981627, 0.190809, 0.927184, -0.071478, 0.367724, 0, 12, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="ParaArchitecture" type="Node3D" parent="."]
+script = ExtResource("1_arch")
+
+[node name="ParaPondAndSports" type="Node3D" parent="."]
+script = ExtResource("12_pond_sports")
+
+[node name="ParaDetails" type="Node3D" parent="."]
+script = ExtResource("2_details")
+mood = 0
+sun_light_path = NodePath("../SunLight")
+world_environment_path = NodePath("../WorldEnvironment")
+
+[node name="ParaNeighbors" type="Node3D" parent="."]
+script = ExtResource("7_neighbors")
+
+[node name="ParaAnimals" type="Node3D" parent="."]
+script = ExtResource("9_animals")
+
+[node name="MohollaAudio" type="Node" parent="."]
+script = ExtResource("8_audio")
+
+[node name="Fishing3D" type="Node3D" parent="."]
+script = ExtResource("14_fish")
+
+[node name="Badminton3D" type="Node3D" parent="."]
+script = ExtResource("15_badminton")
+
+[node name="RooftopFireworks" type="Node3D" parent="."]
+script = ExtResource("18_fireworks")
+
+[node name="FishMarket" type="Node3D" parent="."]
+script = ExtResource("19_market")
+
+[node name="TongBenchSeatAnchor" type="Node3D" parent="." groups=["tong_bench"]]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.05, 0.10, 0.84)
+
+[node name="ParaPlayer" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.12, 2.65)
+script = ExtResource("3_player")
+camera_path = NodePath("../FollowCamera")
+
+[node name="FollowCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.956305, 0.292372, 0, -0.292372, 0.956305, 0.35, 2.5, 6.8)
+current = true
+script = ExtResource("4_cam")
+target_path = NodePath("../ParaPlayer")
+
+[node name="TeaCounterZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.12, 0.85)
+script = ExtResource("5_zone")
+prompt_text = "Order Cha, Juice & Singara"
+prompt_text_bn = "চা, আমের জুস ও সিঙ্গারা"
+key_hint = "[E] or Tap Counter"
+zone_action = 0
+prompt_height = 1.65
+auto_trigger_radius = 1.55
+
+[node name="EnterTongZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 0.12, 0.90)
+script = ExtResource("5_zone")
+prompt_text = "Enter Tea Stall Playzone"
+prompt_text_bn = "টং প্লে-জোনে ঢুকুন"
+key_hint = "[E] or Tap Enter"
+zone_action = 3
+prompt_height = 1.65
+auto_trigger_radius = 1.45
+
+[node name="MudirDokanZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0.12, 0.72)
+script = ExtResource("5_zone")
+prompt_text = "Shop Mudir Dokan"
+prompt_text_bn = "মুদির দোকান থেকে কিনুন"
+key_hint = "[E] or Tap Shop"
+zone_action = 7
+prompt_height = 1.65
+auto_trigger_radius = 1.75
+
+[node name="AddaBenchZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 0.12, 1.35)
+script = ExtResource("5_zone")
+prompt_text = "Sit & Play Games"
+prompt_text_bn = "বসুন ও আড্ডা দিন"
+key_hint = "[E] or Tap Table"
+zone_action = 1
+prompt_height = 1.55
+auto_trigger_radius = 1.65
+seat_anchor_path = NodePath("../TongBenchSeatAnchor")
+
+[node name="ExploreParaZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0.12, 2.35)
+script = ExtResource("5_zone")
+prompt_text = "Explore Para"
+prompt_text_bn = "পাড়া ঘুরে দেখুন"
+key_hint = "[E] or Tap Street"
+zone_action = 2
+prompt_height = 1.65
+auto_trigger_radius = 1.75
+
+[node name="RooftopLudoZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 6.22, -3.7)
+script = ExtResource("5_zone")
+prompt_text = "Play 4P Ludo with Friends"
+prompt_text_bn = "বন্ধুদের সাথে লুডু খেলুন"
+key_hint = "[E] or Tap Ludo Table"
+zone_action = 6
+prompt_height = 1.45
+auto_trigger_radius = 1.85
+
+[node name="RooftopChessZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 6.22, -3.55)
+script = ExtResource("5_zone")
+prompt_text = "আরিফের সাথে ছাদে দাবা খেলুন"
+prompt_text_bn = "আরিফের সাথে ছাদে দাবা খেলুন"
+key_hint = "[E] অথবা ট্যাপ করুন"
+zone_action = 8
+prompt_height = 1.50
+auto_trigger_radius = 1.85
+
+[node name="RooftopShapLudoZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 6.22, 9.2)
+script = ExtResource("5_zone")
+prompt_text = "তানিয়ার সাথে সাপ-লুডু খেলুন"
+prompt_text_bn = "তানিয়ার সাথে সাপ-লুডু খেলুন"
+key_hint = "[E] অথবা ট্যাপ করুন"
+zone_action = 11
+prompt_height = 1.50
+auto_trigger_radius = 1.85
+
+[node name="RooftopSholoGutiZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 6.22, 9.2)
+script = ExtResource("5_zone")
+prompt_text = "শান্ত কবিরের সাথে ষোল গুটি খেলুন"
+prompt_text_bn = "শান্ত কবিরের সাথে ষোল গুটি খেলুন"
+key_hint = "[E] অথবা ট্যাপ করুন"
+zone_action = 13
+prompt_height = 1.50
+auto_trigger_radius = 1.85
+
+[node name="RooftopBBQZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 6.22, -4.35)
+script = ExtResource("5_zone")
+prompt_text = "বারবিকিউ পার্টি • গরম কাবাব খান"
+prompt_text_bn = "বারবিকিউ পার্টি • গরম কাবাব খান"
+key_hint = "[E] অথবা ট্যাপ করুন"
+zone_action = 12
+prompt_height = 1.55
+auto_trigger_radius = 1.80
+
+[node name="RooftopFireworksZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 6.22, -4.55)
+script = ExtResource("5_zone")
+prompt_text = "ছাদের আতশবাজি ওড়ান"
+prompt_text_bn = "ছাদের আতশবাজি ওড়ান"
+key_hint = "[E] অথবা ট্যাপ করুন"
+zone_action = 14
+prompt_height = 1.65
+auto_trigger_radius = 1.95
+
+[node name="FishMarketZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 0.06, 5.25)
+script = ExtResource("5_zone")
+prompt_text = "মাছের বাজারে বিক্রি করুন"
+prompt_text_bn = "মাছের বাজারে বিক্রি করুন"
+key_hint = "[E] অথবা ট্যাপ করুন"
+zone_action = 15
+prompt_height = 1.70
+auto_trigger_radius = 2.20
+
+[node name="PondFishingZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2, 0.06, 2.8)
+script = ExtResource("5_zone")
+prompt_text = "পুকুরে মাছ ধরুন"
+prompt_text_bn = "পুকুরে মাছ ধরুন"
+key_hint = "[E] অথবা ট্যাপ করুন"
+zone_action = 9
+prompt_height = 1.65
+auto_trigger_radius = 2.15
+
+[node name="BadmintonCourtZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2, 0.14, 3.5)
+script = ExtResource("5_zone")
+prompt_text = "তানভীরের সাথে ব্যাডমিন্টন খেলুন"
+prompt_text_bn = "তানভীরের সাথে ব্যাডমিন্টন খেলুন"
+key_hint = "[E] অথবা ট্যাপ করুন"
+zone_action = 10
+prompt_height = 1.65
+auto_trigger_radius = 2.25
+
+[node name="IndoorCarromZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.14, -9.85)
+script = ExtResource("5_zone")
+prompt_text = "ইমরানের সাথে ক্যারম খেলুন"
+prompt_text_bn = "ইমরানের সাথে ক্যারম খেলুন"
+key_hint = "[E] অথবা ট্যাপ করুন"
+zone_action = 5
+prompt_height = 1.55
+auto_trigger_radius = 1.85
+
+[node name="IndoorTeaBarZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.35, 0.14, -10.2)
+script = ExtResource("5_zone")
+prompt_text = "Order Cha, Juice & Singara"
+prompt_text_bn = "চা, আমের জুস ও সিঙ্গারা"
+key_hint = "[E] or Tap Bar"
+zone_action = 0
+prompt_height = 1.60
+auto_trigger_radius = 1.50
+
+[node name="ExitTongZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0.14, -7.85)
+script = ExtResource("5_zone")
+prompt_text = "Exit to Goli Street"
+prompt_text_bn = "পাড়ার রাস্তায় ফিরুন"
+key_hint = "[E] or Tap Door"
+zone_action = 4
+prompt_height = 1.70
+auto_trigger_radius = 1.45
+
+[node name="CarromMiniGame2D" type="CanvasLayer" parent="."]
+script = ExtResource("10_carrom")
+
+[node name="LudoMiniGame2D" type="CanvasLayer" parent="."]
+script = ExtResource("11_ludo")
+
+[node name="SnakesLaddersGame" type="CanvasLayer" parent="."]
+script = ExtResource("16_shapludo")
+
+[node name="SholoGutiGame" type="CanvasLayer" parent="."]
+script = ExtResource("17_shologuti")
+
+[node name="ChessMiniGame2D" type="CanvasLayer" parent="."]
+script = ExtResource("13_chess")
+
+[node name="TongMenuUI" type="CanvasLayer" parent="."]
+script = ExtResource("6_ui")
+player_path = NodePath("../ParaPlayer")
+camera_path = NodePath("../FollowCamera")
+details_builder_path = NodePath("../ParaDetails")
